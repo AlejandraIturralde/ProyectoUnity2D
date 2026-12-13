@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// Menu principal: Jugar, Continuar (carga la partida guardada), Creditos y Salir. Autor: Grupo
+public class MenuPrincipal : MonoBehaviour
+{
+    [SerializeField] private string primeraEscena = "Nivel 1";
+    [SerializeField] private Button botonContinuar;
+    [SerializeField] private GameObject panelCreditos;
+
+    void Start()
+    {
+        // "Continuar" solo funciona si hay una partida guardada
+        if (botonContinuar != null)
+            botonContinuar.interactable = SistemaGuardado.ExistePartida();
+
+        if (panelCreditos != null)
+            panelCreditos.SetActive(false);
+    }
+
+    public void Jugar()
+    {
+        GameManager.Instance.NuevaPartida();
+        SceneManager.LoadScene(primeraEscena);
+    }
+
+    public void Continuar()
+    {
+        bool cargo = GameManager.Instance.ContinuarPartida();
+        if (!cargo && botonContinuar != null)
+            botonContinuar.interactable = false;   // el archivo no existe o esta dañado
+    }
+
+    public void MostrarCreditos()
+    {
+        panelCreditos.SetActive(true);
+    }
+
+    public void OcultarCreditos()
+    {
+        panelCreditos.SetActive(false);
+    }
+
+    public void Salir()
+    {
+        Debug.Log("Saliendo del juego...");
+        Application.Quit();
+    }
+}

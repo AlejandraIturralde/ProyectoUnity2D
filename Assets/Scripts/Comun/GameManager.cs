@@ -1,0 +1,197 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Gestor global que vive entre escenas: vidas, puntaje, inventario, tiempo y guardado; avisa los cambios con eventos. Autor: Grupo
+[DefaultExecutionOrder(-100)]   // se crea antes que el HUD para que este pueda suscribirse
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    [Header("Configuracion")]
+    [SerializeField] private int maxVidas = 3;
+    [SerializeField] private string escenaMenu = "MenuPrincipal";
+    [SerializeField] private string escenaFinal = "EscenaFinal";
+
+    // ---------- EVENTOS ----------
+    public event Action<int> OnPuntajeCambiado;
+    public event Action<int> OnVidasCambiadas;
+    public event Action OnGameOver;
+
+    private DatosPartida datos = new DatosPartida();
+    private string respaldoInicioNivel;   // copia de los datos al empezar el nivel, para reintentar
+    private bool juegoTerminado = false;
+    private bool contandoTiempo = false;
+
+    private int monedasTotales = 0;
+    private int monedasRecogidas = 0;
+
+    // ---------- PROPIEDADES ----------
+
+    public int Puntaje { get { return datos.Puntaje; } }
+    public int Vidas { get { return datos.Vidas; } }
+    public int MaxVidas { get { return maxVidas; } }
+    public bool JuegoTerminado { get { return juegoTerminado; } }
+    public DatosPartida Datos { get { return datos; } }
+
+    // ---------- CICLO DE UNITY ----------
+
+    void Awake()
+    {
+        // Solo puede haber uno: si ya existe otro (de una escena anterior), este se destruye
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        datos.Vidas = maxVidas;
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += AlCargarEscena;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= AlCargarEscena;
+    }
+
+    void Start()
+    {
+        if (Instance != this) return;   // es un duplicado que se va a destruir
+
+        // Prepara la primera escena del juego
+        AlCargarEscena(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+    }
+
+    void Update()
+    {
+        if (contandoTiempo && !juegoTerminado)
+            datos.TiempoJugado += Time.deltaTime;
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+            Application.Quit();
+    }
+
+    // Se llama cada vez que entra una escena nueva
+    void AlCargarEscena(Scene escena, LoadSceneMode modo)
+    {
+        Time.timeScale = 1f;
+        juegoTerminado = false;
+        monedasTotales = 0;
+        monedasRecogidas = 0;
+        contandoTiempo = escena.name != escenaMenu && escena.name != escenaFinal;
+        respaldoInicioNivel = JsonUtility.ToJson(datos);
+    }
+
+    // ---------- PUNTAJE ----------
+
+    public void AddScore(int cantidad)
+    {
+        if (juegoTerminado) return;
+        datos.Puntaje += cantidad;
+        OnPuntajeCambiado?.Invoke(datos.Puntaje);
+    }
+
+    // ---------- VIDAS ----------
+
+    // Quita una vida. Devuelve true si todavia le quedan vidas.
+    public bool LoseLife()
+    {
+        if (juegoTerminado) return false;
+
+        datos.Vidas--;
+        OnVidasCambiadas?.Invoke(datos.Vidas);
+
+        if (datos.Vidas <= 0)
+        {
+            GameOver();
+            return false;
+        }
+        return true;
+    }
+
+    public void GameOver()
+    {
+        if (juegoTerminado) return;
+        juegoTerminado = true;
+        Time.timeScale = 0f;
+        OnGameOver?.Invoke();
+    }
+
+    // Reintenta el nivel como estaba al empezarlo, con todas las vidas
+    public void RestartGame()
+    {
+        datos = JsonUtility.FromJson<DatosPartida>(respaldoInicioNivel);
+        datos.Vidas = maxVidas;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // ---------- INVENTARIO Y MONEDAS ----------
+
+    public void AgregarObjeto(string nombre)
+    {
+        datos.AgregarObjeto(nombre, 1);
+    }
+
+    // Cada moneda se registra sola al empezar el nivel
+    public void RegisterCoin()
+    {
+        monedasTotales++;
+    }
+
+    // Cada moneda avisa cuando la recogen; con la ultima se pasa al siguiente nivel
+    public void CoinCollected()
+    {
+        monedasRecogidas++;
+        if (monedasRecogidas >= monedasTotales)
+            CargarSiguienteEscena();
+    }
+
+    // ---------- ESCENAS Y GUARDADO ----------
+
+    public void CargarSiguienteEscena()
+    {
+        int siguiente = SceneManager.GetActiveScene().buildIndex + 1;
+        string nombre = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(siguiente));
+        GuardarPartida(nombre);
+        SceneManager.LoadScene(siguiente);
+    }
+
+    // Guarda la partida para que "Continuar" empiece en la escena indicada
+    public void GuardarPartida(string escenaParaContinuar)
+    {
+        datos.EscenaActual = escenaParaContinuar;
+        SistemaGuardado.Guardar(datos);
+    }
+
+    public void NuevaPartida()
+    {
+        datos = new DatosPartida();
+        datos.Vidas = maxVidas;
+        SistemaGuardado.BorrarPartida();
+    }
+
+    // Devuelve false si no hay una partida guardada que se pueda usar
+    public bool ContinuarPartida()
+    {
+        DatosPartida cargados = SistemaGuardado.Cargar();
+        if (cargados == null || string.IsNullOrEmpty(cargados.EscenaActual))
+            return false;
+
+        datos = cargados;
+        SceneManager.LoadScene(datos.EscenaActual);
+        return true;
+    }
+
+    public void IrAlMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(escenaMenu);
+    }
+}

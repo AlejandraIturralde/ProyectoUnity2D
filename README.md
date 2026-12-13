@@ -1,1 +1,58 @@
-# PROYECTO-FINAL-LENGUAJES-
+# La Aventura del Zombi
+
+Videojuego 2D de plataformas hecho en Unity 6 con C# para **Lenguajes de Programación (2026)**.
+
+**Hilo conductor:** un zombi quiere volver a casa. En la Escena 1 recoge todas las monedas para abrir el camino. En la Escena 2 consigue la llave que abre la puerta de salida, esquivando enemigos que patrullan y que disparan.
+
+## Flujo del juego
+
+`MenuPrincipal` → `Escena2` (tu nivel: campo + nieve en una sola escena) → `EscenaFinal` → `MenuPrincipal`
+
+| Escena | Contenido |
+|---|---|
+| MenuPrincipal | Jugar, Continuar (carga la partida guardada), Créditos y Salir |
+| Escena2, parte campo | 3 pantallas con cámara que sigue al jugador (los tubos solo en la primera): monedas que dan puntos, espinas y bandera de control |
+| Escena2, parte nieve | Sigue sin cortes después del campo, decorada al estilo del campo (montículos, plataformas con tallo, islas de nieve flotantes, nubes, cajas con bloque "!", muchas monedas en el aire, pinos, muñecos de nieve, rocas y pájaros): enemigos que patrullan y disparan (se pueden pisar), bandera de control, llave y puerta que lleva a la EscenaFinal |
+| EscenaFinal | Resumen: puntaje, tiempo, vidas y objetos recogidos; volver al menú |
+
+**Controles:** flechas o A/D para moverse, Espacio para saltar y Esc para salir.
+
+## Distribución del trabajo (grupo de 2)
+
+| Rol | Integrante | Responsabilidades |
+|---|---|---|
+| Estudiante A | Alejandra Iturralde | Escena 1 + GameManager con eventos (5) + interfaz común (3) + HUD |
+| Estudiante B | Marcos López | Escena 2 + colecciones y LINQ (7) + guardado JSON con excepciones (8) |
+| Todos | Ambos | Menú principal, escena final, integración y pruebas |
+
+## Dónde está cada concepto
+
+| # | Concepto | Archivos |
+|---|---|---|
+| 1 | Encapsulamiento y propiedades | `Scripts/Marcos/*` (campos `[SerializeField] private` y propiedades validadas) |
+| 2 | Herencia y polimorfismo | `Enemigo` (abstracta) → `EnemigoPatrulla`, `EnemigoTirador` |
+| 3 | Interfaces | `IRecolectable`, implementada por `Collectible` (Escena 1) y `Llave` (Escena 2) |
+| 4 | Enum y máquina de estados | `EstadoEnemigo` y el `switch` de `Enemigo.Update()` |
+| 5 | Eventos y delegados | `GameManager` (`OnPuntajeCambiado`, `OnVidasCambiadas`, `OnGameOver`) y `HUD` (se suscribe en `OnEnable` y se desuscribe en `OnDisable`) |
+| 6 | Corrutinas | `EnemigoTirador.RafagaDeDisparos()`, `EnemigoPatrulla.Aplastarse()` y `PlayerCollision.Parpadear()` |
+| 7 | Colecciones y LINQ | `DatosPartida` (`List<ObjetoInventario>` con `FirstOrDefault`, `Any`, `Where`, `Sum` y `OrderByDescending`) |
+| 8 | Persistencia y excepciones | `SistemaGuardado` (JSON con `JsonUtility` y `File`, y `try/catch` para archivo inexistente o dañado) |
+
+## Estructura de scripts
+
+```
+Assets/Scripts/Comun/    GameManager, HUD, IRecolectable, MenuPrincipal, ResumenFinal, CamaraSeguimiento, BanderaControl,
+                         DatosPartida, ObjetoInventario, SistemaGuardado, PlayerMovement, PlayerCollision
+Assets/Scripts/Marcos/   Enemigo, EnemigoPatrulla, EnemigoTirador, EstadoEnemigo, Proyectil, Llave, Puerta
+Assets/Scripts/          Collectible, Moneda, Trampa (Escena 1)
+```
+
+## Créditos de recursos
+
+- Gráficos: Kenney, Pixel Platformer y Platformer Characters (kenney.nl).
+- Sonidos: Pixabay (edr, freesound_community), QuickSounds.com y efectos de Super Mario (Nintendo), con uso educativo.
+
+## Registro de cambios
+
+- 2026-12-11: se crea el repositorio y se sube la base del proyecto.
+- 2026-12-12: se agregan la Escena 2, el menú, la escena final, el GameManager persistente, el HUD y el guardado.
