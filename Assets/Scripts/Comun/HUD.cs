@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// HUD comun de los niveles: muestra vidas y puntaje escuchando los eventos del GameManager. Autor: Grupo
+// HUD comun de los niveles: muestra vidas y puntaje escuchando los eventos del GameManager. Autor: Alejandra Iturralde
 public class HUD : MonoBehaviour
 {
     [Header("Puntaje")]
@@ -45,6 +45,15 @@ public class HUD : MonoBehaviour
         if (panelGameOver != null)
             panelGameOver.SetActive(false);
 
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Escena1")
+        {
+            foreach (var boton in GetComponentsInChildren<Button>(true))
+            {
+                if (!boton.name.ToLowerInvariant().Contains("salir")) continue;
+                boton.onClick = new Button.ButtonClickedEvent();
+                boton.onClick.AddListener(IrAlMenu);
+            }
+        }
         CrearCorazones(GameManager.Instance.MaxVidas);
         ActualizarPuntaje(GameManager.Instance.Puntaje);
         ActualizarVidas(GameManager.Instance.Vidas);
@@ -96,6 +105,11 @@ public class HUD : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.JuegoTerminado && Input.GetKeyDown(KeyCode.R)) Reintentar();
+    }
+
     // ---------- BOTONES ----------
 
     public void Reintentar()
@@ -108,3 +122,4 @@ public class HUD : MonoBehaviour
         GameManager.Instance.IrAlMenu();
     }
 }
+

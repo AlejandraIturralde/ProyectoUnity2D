@@ -60,9 +60,27 @@ Assets/Scripts/          Collectible, Moneda, Trampa (Escena 1)
 
 ## Integracion de niveles (2026-12-13)
 
-- La escena de Alejandra y sus dependencias se importan en `Assets/NivelAlejandra/` con identificadores propios; los scripts usan el espacio de nombres `AlejandraNivel1`.
+- La escena y los recursos de Alejandra estan en `Assets/NivelAlejandra/`. Sus scripts estan en `Assets/Scripts/Escena 1/`, conservando el espacio de nombres `AlejandraNivel1` para evitar conflictos. Los componentes generales y las interfaces estan en `Assets/Scripts/Comun/`.
 - Ambos niveles usan el unico `Scripts/Comun/GameManager.cs` para vidas, puntaje, tiempo, inventario y guardado.
 - Los objetos de Alejandra implementan la interfaz comun `IRecolectable`, tambien utilizada por las monedas y la llave del nivel de Marcos.
 - La salida de Escena1 guarda la partida con destino Escena2. El menu ahora comienza en Escena1.
 - Se conserva la escena Escena2 original. El proyecto de origen Lenguajes se conserva por separado.
 - Prueba completa pendiente en Unity: MenuPrincipal > Jugar > Escena1 > recoger 10 objetos > bandera > Escena2 > llave y puerta > EscenaFinal; comprobar que se mantienen puntaje y vidas.
+
+
+## Limpieza de scripts
+
+- Escena 1 usa nueve scripts propios en `Assets/Scripts/Escena 1/`.
+- El HUD y la recoleccion usan `HUD.cs` y `Collectible.cs` de `Assets/Scripts/Comun/`.
+- `VidaJuego` concentra el dano, las colisiones peligrosas y las caidas; las vidas se guardan en el GameManager comun.
+- La bandera usa `CambioEscena.cs` para guardar y cargar `Escena2` por nombre. En esta version sencilla no exige diez monedas.
+- Se retiraron HUDJuego y Collectible antiguos de Escena 1, los componentes separados LimiteCaida y PlayerCollision de ese jugador y los scripts generales Moneda y Trampa que no tenian referencias.
+- Se conserva la clase base EnemigoAventura y sus dos subclases para herencia y polimorfismo.
+
+## Componentes comunes unificados
+
+- Ambos jugadores usan `Scripts/Comun/PlayerMovement.cs`; cada escena conserva sus valores de velocidad y salto y su parametro de animacion.
+- Ambas camaras usan `Scripts/Comun/CamaraSeguimiento.cs`; los limites y la anticipacion se configuran por escena.
+- Ambos jugadores usan `Scripts/Comun/PlayerCollision.cs` para dano, parpadeo y caidas. En Escena1 los robots siguen siendo resistentes y no hay reaparicion automatica tras un golpe; Escena2 conserva sus banderas de control y reaparicion.
+- Las versiones anteriores PlayerController, SeguimientoCamara y VidaJuego de Escena1 se retiraron despues de migrar las referencias.
+- La carpeta Escena 1 contiene ahora CambioEscena, EnemigoAventura, ObjetoVida, PlataformaMovil, RobotPatrulla y RobotVolador.

@@ -2,7 +2,7 @@ namespace AlejandraNivel1
 {
 using UnityEngine;
 
-// Base de enemigos resistentes: todo contacto con IDanable causa daño.
+// Base de enemigos resistentes: todo contacto con IDanable causa daño. Autor: Alejandra Iturralde
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public abstract class EnemigoAventura : MonoBehaviour
 {

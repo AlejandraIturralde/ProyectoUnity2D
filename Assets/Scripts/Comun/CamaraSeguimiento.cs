@@ -1,41 +1,36 @@
 using UnityEngine;
 
-// Camara que sigue al jugador en horizontal sin salirse de los bordes del nivel. Autor: Grupo
+// Camara horizontal comun: admite limites del mapa o limites del centro de la vista. Autor: Alejandra Iturralde
+[RequireComponent(typeof(Camera))]
 public class CamaraSeguimiento : MonoBehaviour
 {
     [SerializeField] private Transform objetivo;
-    [SerializeField] private float suavizado = 6f;
+    [SerializeField, Min(0.1f)] private float suavizado = 6f;
     [SerializeField] private float limiteIzquierdo = 0f;
     [SerializeField] private float limiteDerecho = 100f;
-
-    public float Suavizado
-    {
-        get { return suavizado; }
-        set { suavizado = Mathf.Max(0.1f, value); }
-    }
-
+    [SerializeField] private bool limitesDelMapa = false;
+    [SerializeField] private float anticipacion = 0f;
+    private float velocidad;
+    private Camera camara;
+    public float Suavizado { get => suavizado; set => suavizado = Mathf.Max(0.1f, value); }
+    void Awake() { camara = GetComponent<Camera>(); }
     void Start()
     {
-        if (objetivo == null)
-        {
-            GameObject jugador = GameObject.FindGameObjectWithTag("Player");
-            if (jugador != null)
-                objetivo = jugador.transform;
-        }
+        if (objetivo != null) return;
+        var jugador = GameObject.FindGameObjectWithTag("Player");
+        if (jugador != null) objetivo = jugador.transform;
     }
-
-    // LateUpdate: se mueve despues de que el jugador ya se movio en ese frame
     void LateUpdate()
     {
         if (objetivo == null) return;
-
-        float x = Mathf.Clamp(objetivo.position.x, limiteIzquierdo, limiteDerecho);
-        Vector3 destino = new Vector3(x, transform.position.y, transform.position.z);
-
-        // Si el jugador reaparecio lejos, la camara salta de una vez
-        if (Mathf.Abs(destino.x - transform.position.x) > 15f)
-            transform.position = destino;
-        else
-            transform.position = Vector3.Lerp(transform.position, destino, suavizado * Time.deltaTime);
+        float margen = limitesDelMapa ? camara.orthographicSize * camara.aspect : 0f;
+        float minimo = limiteIzquierdo + margen;
+        float maximo = limiteDerecho - margen;
+        float destino = minimo <= maximo ? Mathf.Clamp(objetivo.position.x + anticipacion, minimo, maximo) : (limiteIzquierdo + limiteDerecho) * 0.5f;
+        float x;
+        if (Mathf.Abs(destino - transform.position.x) > 15f) { x = destino; velocidad = 0; }
+        else x = Mathf.SmoothDamp(transform.position.x, destino, ref velocidad, 1f / Mathf.Max(0.1f, suavizado));
+        if (minimo <= maximo) x = Mathf.Clamp(x, minimo, maximo);
+        transform.position = new Vector3(x, transform.position.y, transform.position.z);
     }
 }

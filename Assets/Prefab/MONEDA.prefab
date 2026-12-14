@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2491587035593152947, guid: fcffc500467592c4abbee4b26a249d75, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -144,3 +144,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Collectible
   points: 10
   collectSound: {fileID: 8300000, guid: 98ba5a89676c1fc43aa7375011b3ceba, type: 3}
+  cuentaParaGanar: 1
+  nombreObjeto: Moneda

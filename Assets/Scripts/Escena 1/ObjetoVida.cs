@@ -3,6 +3,7 @@ namespace AlejandraNivel1
 using System.Collections.Generic;
 using UnityEngine;
 
+// Aplica curacion o dano al jugador al tocar el objeto. Autor: Alejandra Iturralde
 [RequireComponent(typeof(Collider2D))]
 public class ObjetoVida : MonoBehaviour
 {
@@ -41,7 +42,7 @@ public class ObjetoVida : MonoBehaviour
     {
         if (usado) return;
 
-        VidaJuego jugador = other.GetComponentInParent<VidaJuego>();
+        global::PlayerCollision jugador = other.GetComponentInParent<global::PlayerCollision>();
         if (jugador == null || !jugador.CambiarVida(cambioVida)) return;
         if (sonidoVida != null)
         {
@@ -57,3 +58,4 @@ public class ObjetoVida : MonoBehaviour
 }
 
 }
+

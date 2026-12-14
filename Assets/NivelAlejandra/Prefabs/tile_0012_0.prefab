@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.61, y: -1.76, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3608795927983523270, guid: 3da723a6acc2e6ea85d0f137bca7dbac, type: 3}
+  m_Sprite: {fileID: 2491587035593152947, guid: fcffc500467592c4abbee4b26a249d75, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -138,7 +138,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.18, y: 0.18}
+  m_Size: {x: 0.72, y: 0.72}
   m_EdgeRadius: 0
 --- !u!114 &875640778608864571
 MonoBehaviour:
@@ -149,8 +149,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3948687050391134064}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f76a710f683e3462ae121a0ab5e9c4, type: 3}
+  m_Script: {fileID: 11500000, guid: 861e2e3a100a3bc49a7fd23e46f5dc92, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlejandraNivel1.Collectible
+  m_EditorClassIdentifier: Assembly-CSharp::Collectible
   points: 10
-  collectSound: {fileID: 8300000, guid: db87e91ecb57937ee36364f82f2e9576, type: 3}
+  collectSound: {fileID: 8300000, guid: 98ba5a89676c1fc43aa7375011b3ceba, type: 3}
+  cuentaParaGanar: 0
+  objetivoEscena1: 1
+  nombreObjeto: Moneda
+

@@ -2,7 +2,7 @@ namespace AlejandraNivel1
 {
 using UnityEngine;
 
-// Patrulla sobre terreno firme y gira antes de entrar en una pared o un hueco.
+// Patrulla sobre terreno firme y gira antes de entrar en una pared o un hueco. Autor: Alejandra Iturralde
 public class RobotPatrulla : EnemigoAventura
 {
     private enum Estado { Derecha, Esperar, Izquierda }

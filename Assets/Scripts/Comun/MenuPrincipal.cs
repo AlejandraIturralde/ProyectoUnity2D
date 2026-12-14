@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Menu principal: Jugar, Continuar (carga la partida guardada), Creditos y Salir. Autor: Grupo
+// Menu principal: Jugar, Continuar (carga la partida guardada), Creditos y Salir. Autor: Marcos Lopez
 public class MenuPrincipal : MonoBehaviour
 {
     [SerializeField] private string primeraEscena = "Nivel 1";

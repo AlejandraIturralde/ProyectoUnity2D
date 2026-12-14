@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-// Escena final: muestra el resumen de la partida leido desde el GameManager y permite volver al menu. Autor: Grupo
+// Escena final: muestra el resumen de la partida leido desde el GameManager y permite volver al menu. Autor: Marcos Lopez
 public class ResumenFinal : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI textoResumen;

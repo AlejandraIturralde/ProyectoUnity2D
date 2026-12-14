@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Gestor global que vive entre escenas: vidas, puntaje, inventario, tiempo y guardado; avisa los cambios con eventos. Autor: Grupo
+// Gestor global que vive entre escenas: vidas, puntaje, inventario, tiempo y guardado; avisa los cambios con eventos. Autor: Alejandra Iturralde
 [DefaultExecutionOrder(-100)]   // se crea antes que el HUD para que este pueda suscribirse
 public class GameManager : MonoBehaviour
 {
@@ -156,6 +156,8 @@ public class GameManager : MonoBehaviour
     // Cada moneda avisa cuando la recogen; con la ultima se pasa al siguiente nivel
     public void CoinCollected()
     {
+        string escenaMonedas = SceneManager.GetActiveScene().name;
+        if (escenaMonedas != "Escena2" && escenaMonedas != "Nivel 2") return;
         monedasRecogidas++;
         if (monedasRecogidas >= monedasTotales)
             CargarSiguienteEscena();
@@ -165,12 +167,24 @@ public class GameManager : MonoBehaviour
 
     public void CargarSiguienteEscena()
     {
-        int siguiente = SceneManager.GetActiveScene().buildIndex + 1;
-        string nombre = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(siguiente));
-        GuardarPartida(nombre);
-        SceneManager.LoadScene(siguiente);
+        string actual = SceneManager.GetActiveScene().name;
+        if (actual == "Escena1" || actual == "Nivel 1") CargarEscena("Escena2");
+        else if (actual == "Escena2" || actual == "Nivel 2") CargarEscena(escenaFinal);
+        else Debug.LogError("No hay una salida configurada para la escena: " + actual);
     }
 
+    public bool CargarEscena(string destino)
+    {
+        if (string.IsNullOrWhiteSpace(destino) || !Application.CanStreamedLevelBeLoaded(destino))
+        {
+            Debug.LogError("Falta incluir la escena '" + destino + "' en la lista de escenas del perfil de compilacion.");
+            return false;
+        }
+        GuardarPartida(destino);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(destino, LoadSceneMode.Single);
+        return true;
+    }
     // Guarda la partida para que "Continuar" empiece en la escena indicada
     public void GuardarPartida(string escenaParaContinuar)
     {
@@ -225,3 +239,5 @@ public class GameManager : MonoBehaviour
     }
     public void SalirJuego() { IrAlMenu(); }
 }
+
+

@@ -2,7 +2,7 @@ namespace AlejandraNivel1
 {
 using UnityEngine;
 
-// Desplaza una plataforma de nubes horizontalmente entre dos extremos.
+// Desplaza una plataforma de nubes horizontalmente entre dos extremos. Autor: Alejandra Iturralde
 [DefaultExecutionOrder(-100)]
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlataformaMovil : MonoBehaviour
