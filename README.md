@@ -6,11 +6,12 @@ Videojuego 2D de plataformas hecho en Unity 6 con C# para **Lenguajes de Program
 
 ## Flujo del juego
 
-`MenuPrincipal` → `Escena2` (tu nivel: campo + nieve en una sola escena) → `EscenaFinal` → `MenuPrincipal`
+`MenuPrincipal` → `Escena1` (Alejandra) → `Escena2` (Marcos: campo + nieve) → `EscenaFinal` → `MenuPrincipal`
 
 | Escena | Contenido |
 |---|---|
 | MenuPrincipal | Jugar, Continuar (carga la partida guardada), Créditos y Salir |
+| Escena1 | Nivel de Alejandra: recoger 10 objetos y llegar a la bandera, con robots resistentes y dos plataformas de nubes moviles. Archivo: `Assets/NivelAlejandra/Scenes/Escena1.unity` |
 | Escena2, parte campo | 3 pantallas con cámara que sigue al jugador (los tubos solo en la primera): monedas que dan puntos, espinas y bandera de control |
 | Escena2, parte nieve | Sigue sin cortes después del campo, decorada al estilo del campo (montículos, plataformas con tallo, islas de nieve flotantes, nubes, cajas con bloque "!", muchas monedas en el aire, pinos, muñecos de nieve, rocas y pájaros): enemigos que patrullan y disparan (se pueden pisar), bandera de control, llave y puerta que lleva a la EscenaFinal |
 | EscenaFinal | Resumen: puntaje, tiempo, vidas y objetos recogidos; volver al menú |
@@ -56,3 +57,12 @@ Assets/Scripts/          Collectible, Moneda, Trampa (Escena 1)
 
 - 2026-12-11: se crea el repositorio y se sube la base del proyecto.
 - 2026-12-12: se agregan la Escena 2, el menú, la escena final, el GameManager persistente, el HUD y el guardado.
+
+## Integracion de niveles (2026-12-13)
+
+- La escena de Alejandra y sus dependencias se importan en `Assets/NivelAlejandra/` con identificadores propios; los scripts usan el espacio de nombres `AlejandraNivel1`.
+- Ambos niveles usan el unico `Scripts/Comun/GameManager.cs` para vidas, puntaje, tiempo, inventario y guardado.
+- Los objetos de Alejandra implementan la interfaz comun `IRecolectable`, tambien utilizada por las monedas y la llave del nivel de Marcos.
+- La salida de Escena1 guarda la partida con destino Escena2. El menu ahora comienza en Escena1.
+- Se conserva la escena Escena2 original. El proyecto de origen Lenguajes se conserva por separado.
+- Prueba completa pendiente en Unity: MenuPrincipal > Jugar > Escena1 > recoger 10 objetos > bandera > Escena2 > llave y puerta > EscenaFinal; comprobar que se mantienen puntaje y vidas.

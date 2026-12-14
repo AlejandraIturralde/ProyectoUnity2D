@@ -18,6 +18,10 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnPuntajeCambiado;
     public event Action<int> OnVidasCambiadas;
     public event Action OnGameOver;
+    public event Action<int, int> OnVidaCambiada;
+    public event Action<int> OnObjetosCambiados;
+    public event Action OnDerrota { add { OnGameOver += value; } remove { OnGameOver -= value; } }
+    private float siguienteDanoNivel1;
 
     private DatosPartida datos = new DatosPartida();
     private string respaldoInicioNivel;   // copia de los datos al empezar el nivel, para reintentar
@@ -34,6 +38,9 @@ public class GameManager : MonoBehaviour
     public int MaxVidas { get { return maxVidas; } }
     public bool JuegoTerminado { get { return juegoTerminado; } }
     public DatosPartida Datos { get { return datos; } }
+    public int VidaMaxima => MaxVidas;
+    public bool Terminada => JuegoTerminado;
+    public int ObjetosRecolectados => datos.CantidadDe("ObjetoNivel1");
 
     // ---------- CICLO DE UNITY ----------
 
@@ -53,7 +60,7 @@ public class GameManager : MonoBehaviour
 
     void OnEnable()
     {
-        SceneManager.sceneLoaded += AlCargarEscena;
+        if (Instance == this) SceneManager.sceneLoaded += AlCargarEscena;
     }
 
     void OnDisable()
@@ -107,6 +114,7 @@ public class GameManager : MonoBehaviour
 
         datos.Vidas--;
         OnVidasCambiadas?.Invoke(datos.Vidas);
+        OnVidaCambiada?.Invoke(datos.Vidas, maxVidas);
 
         if (datos.Vidas <= 0)
         {
@@ -194,4 +202,26 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(escenaMenu);
     }
+
+    // Adaptacion de la escena de Alejandra al mismo estado, inventario y eventos del grupo.
+    public void RegistrarRecoleccion(int puntos)
+    {
+        if (juegoTerminado) return;
+        AddScore(puntos);
+        AgregarObjeto("ObjetoNivel1");
+        OnObjetosCambiados?.Invoke(ObjetosRecolectados);
+    }
+    public bool CambiarVida(int cantidad, float intervaloDano = 0.8f)
+    {
+        if (juegoTerminado || (cantidad < 0 && Time.unscaledTime < siguienteDanoNivel1)) return false;
+        int nueva = Mathf.Clamp(datos.Vidas + cantidad, 0, maxVidas);
+        if (nueva == datos.Vidas) return false;
+        datos.Vidas = nueva;
+        if (cantidad < 0) siguienteDanoNivel1 = Time.unscaledTime + Mathf.Max(0.1f, intervaloDano);
+        OnVidasCambiadas?.Invoke(datos.Vidas);
+        OnVidaCambiada?.Invoke(datos.Vidas, maxVidas);
+        if (datos.Vidas == 0) GameOver();
+        return true;
+    }
+    public void SalirJuego() { IrAlMenu(); }
 }

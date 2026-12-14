@@ -2392,7 +2392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 536ca160b1addc74e99d919c2bc54bbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipal
-  primeraEscena: Escena2
+  primeraEscena: Escena1
   botonContinuar: {fileID: 35123630}
   panelCreditos: {fileID: 373644912}
 --- !u!114 &1584327568

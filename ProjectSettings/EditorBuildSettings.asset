@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MenuPrincipal.unity
     guid: e05cfc837d32c904895aa4206b16a969
   - enabled: 1
+    path: Assets/NivelAlejandra/Scenes/Escena1.unity
+    guid: 25b5e8059bd076a41ee874bbfde927cd
+  - enabled: 1
     path: Assets/Scenes/Escena2.unity
     guid: c7ca1cbca4632c447ba41788f5d90564
   - enabled: 1
