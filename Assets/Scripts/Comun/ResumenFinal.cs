@@ -1,36 +1,38 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
-// Escena final: muestra el resumen de la partida leido desde el GameManager y permite volver al menu. Autor: Marcos Lopez
+// Muestra los datos reales de la partida en la pantalla final. Autor: Marcos Lopez
 public class ResumenFinal : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI textoResumen;
+    [SerializeField] private TextMeshProUGUI textoPuntaje;
+    [SerializeField] private TextMeshProUGUI textoTiempo;
+    [SerializeField] private TextMeshProUGUI textoVidas;
+    [SerializeField] private TextMeshProUGUI textoObjetos;
+    [SerializeField] private TextMeshProUGUI textoInventario;
 
     void Start()
     {
+        if (GameManager.Instance == null) return;
         DatosPartida datos = GameManager.Instance.Datos;
-
-        int minutos = (int)(datos.TiempoJugado / 60f);
-        int segundos = (int)(datos.TiempoJugado % 60f);
-
-        string texto = "Puntaje: " + datos.Puntaje + "\n";
-        texto += "Tiempo: " + minutos.ToString("00") + ":" + segundos.ToString("00") + "\n";
-        texto += "Vidas restantes: " + datos.Vidas + "\n";
-        texto += "Objetos recogidos: " + datos.TotalObjetos() + "\n";
-
-        // Lista ordenada con LINQ (del objeto que mas tiene al que menos)
-        foreach (ObjetoInventario objeto in datos.ObjetosOrdenados())
-            texto += "   - " + objeto.Nombre + " x" + objeto.Cantidad + "\n";
-
-        if (textoResumen != null)
-            textoResumen.text = texto;
-
-        // El juego termino: ya no hay nada que "Continuar"
+        int minutos = Mathf.FloorToInt(datos.TiempoJugado / 60f);
+        int segundos = Mathf.FloorToInt(datos.TiempoJugado % 60f);
+        if (textoPuntaje != null) textoPuntaje.text = datos.Puntaje.ToString();
+        if (textoTiempo != null) textoTiempo.text = minutos.ToString("00") + ":" + segundos.ToString("00");
+        if (textoVidas != null) textoVidas.text = datos.Vidas.ToString();
+        if (textoObjetos != null) textoObjetos.text = datos.TotalObjetos().ToString();
+        if (textoInventario != null)
+        {
+            var grupos = datos.Objetos
+                .GroupBy(o => o.Nombre == "ObjetoNivel1" || o.Nombre == "Moneda" ? "Monedas" : o.Nombre)
+                .OrderByDescending(g => g.Sum(o => o.Cantidad))
+                .Select(g => g.Key + " x" + g.Sum(o => o.Cantidad));
+            textoInventario.text = string.Join("   |   ", grupos);
+        }
         SistemaGuardado.BorrarPartida();
     }
-
     public void VolverAlMenu()
     {
-        GameManager.Instance.IrAlMenu();
+        if (GameManager.Instance != null) GameManager.Instance.IrAlMenu();
     }
 }

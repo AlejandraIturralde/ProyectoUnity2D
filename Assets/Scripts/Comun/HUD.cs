@@ -17,6 +17,7 @@ public class HUD : MonoBehaviour
 
     [Header("Game Over")]
     [SerializeField] private GameObject panelGameOver;
+    [SerializeField] private GameObject prefabGameOverComun;
     [SerializeField] private TextMeshProUGUI textoPuntajeFinal;
     [SerializeField] private AudioSource musica;
 
@@ -42,6 +43,7 @@ public class HUD : MonoBehaviour
 
     void Start()
     {
+        PrepararGameOver();
         if (panelGameOver != null)
             panelGameOver.SetActive(false);
 
@@ -59,6 +61,22 @@ public class HUD : MonoBehaviour
         ActualizarVidas(GameManager.Instance.Vidas);
     }
 
+    void PrepararGameOver()
+    {
+        if (prefabGameOverComun == null) return;
+        panelGameOver = Instantiate(prefabGameOverComun, transform, false);
+        panelGameOver.name = "GameOverComun";
+        panelGameOver.transform.SetAsLastSibling();
+        var numero = panelGameOver.transform.Find("Ilustracion/PuntajeFinal");
+        if (numero != null) textoPuntajeFinal = numero.GetComponent<TextMeshProUGUI>();
+        foreach (var boton in panelGameOver.GetComponentsInChildren<Button>(true))
+        {
+            boton.onClick.RemoveAllListeners();
+            if (boton.name == "Reintentar") boton.onClick.AddListener(Reintentar);
+            else if (boton.name == "MenuPrincipal") boton.onClick.AddListener(IrAlMenu);
+        }
+        panelGameOver.SetActive(false);
+    }
     // ---------- RESPUESTAS A LOS EVENTOS ----------
 
     void ActualizarPuntaje(int puntaje)
@@ -84,7 +102,7 @@ public class HUD : MonoBehaviour
             musica.Stop();
 
         if (textoPuntajeFinal != null)
-            textoPuntajeFinal.text = "Puntaje final: " + GameManager.Instance.Puntaje;
+            textoPuntajeFinal.text = GameManager.Instance.Puntaje.ToString();
 
         if (panelGameOver != null)
             panelGameOver.SetActive(true);
@@ -122,4 +140,5 @@ public class HUD : MonoBehaviour
         GameManager.Instance.IrAlMenu();
     }
 }
+
 
