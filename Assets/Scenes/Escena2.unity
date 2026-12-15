@@ -298,6 +298,7 @@ MonoBehaviour:
   maxVidas: 3
   escenaMenu: MenuPrincipal
   escenaFinal: EscenaFinal
+  duracionFundido: 0.4
 --- !u!1 &4273298
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,6 +424,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 59.5
@@ -467,10 +472,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gema 14
       objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -504,6 +505,10 @@ PrefabInstance:
     - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: cuentaParaGanar
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -548,10 +553,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3028,6 +3029,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 149.5
@@ -3071,10 +3076,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3432,6 +3433,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 178.5
@@ -3475,10 +3480,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27858,6 +27859,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 126.5
@@ -27901,10 +27906,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28006,6 +28007,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 132.5
@@ -28049,10 +28054,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28211,6 +28212,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 142.5
@@ -28254,10 +28259,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30599,11 +30600,11 @@ RectTransform:
   - {fileID: 6442845780958281167}
   m_Father: {fileID: 1228599609}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -226, y: 167}
-  m_SizeDelta: {x: 30, y: 40}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -16}
+  m_SizeDelta: {x: 170, y: 40}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &611400375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31215,11 +31216,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1228599609}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 273, y: 166}
-  m_SizeDelta: {x: 200, y: 40}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -20, y: -16}
+  m_SizeDelta: {x: 220, y: 40}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &748670921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31274,8 +31275,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 4
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -35179,6 +35180,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 164.5
@@ -35222,10 +35227,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35361,6 +35362,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.5
@@ -35405,10 +35410,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gema 16
       objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35442,6 +35443,10 @@ PrefabInstance:
     - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: cuentaParaGanar
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35487,10 +35492,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gema 2
       objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35524,6 +35525,10 @@ PrefabInstance:
     - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: cuentaParaGanar
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35568,10 +35573,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36924,9 +36925,9 @@ MonoBehaviour:
   corazonLleno: {fileID: -251864790952300765, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
   corazonVacio: {fileID: 7969752024136316262, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
   panelGameOver: {fileID: 0}
+  prefabGameOverComun: {fileID: 2700000000, guid: 750d7389ba89754a1a3f72231666b62f, type: 3}
   textoPuntajeFinal: {fileID: 0}
   musica: {fileID: 337201324}
-  prefabGameOverComun: {fileID: 2700000000, guid: 750d7389ba89754a1a3f72231666b62f, type: 3}
 --- !u!1 &1237117214
 GameObject:
   m_ObjectHideFlags: 0
@@ -37708,6 +37709,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 41.5
@@ -37751,10 +37756,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38164,6 +38165,14 @@ MonoBehaviour:
     m_Bits: 8
   audioSource: {fileID: 337201324}
   jumpSound: {fileID: 8300000, guid: 23fa00a953bf27b4d9a8f2b4f7381869, type: 3}
+  parametroMovimiento: isRunning
+  girarEscala: 1
+  suavizarMovimiento: 0
+  sinFriccion: 0
+  aceleracion: 60
+  frenado: 80
+  margenSalto: 0.1
+  anticipacionSalto: 0.12
 --- !u!82 &1388180037
 AudioSource:
   m_ObjectHideFlags: 0
@@ -38810,6 +38819,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 33.5
@@ -38853,10 +38866,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39088,6 +39097,8 @@ MonoBehaviour:
   suavizado: 6
   limiteIzquierdo: -0.55555534
   limiteDerecho: 171.55556
+  limitesDelMapa: 0
+  anticipacion: 0
 --- !u!1001 &1576633240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46358,6 +46369,26 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 144, y: -4, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 34
+      m_TileSpriteIndex: 34
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 145, y: -4, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 35
+      m_TileSpriteIndex: 35
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 164, y: -4, z: 0}
     second:
       serializedVersion: 2
@@ -46998,6 +47029,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 145, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 34
+      m_TileSpriteIndex: 34
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 165, y: -3, z: 0}
     second:
       serializedVersion: 2
@@ -47023,6 +47064,36 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 23
       m_TileSpriteIndex: 23
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 168, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 34
+      m_TileSpriteIndex: 34
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 169, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 34
+      m_TileSpriteIndex: 34
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 170, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 34
+      m_TileSpriteIndex: 34
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -48923,8 +48994,11 @@ Tilemap:
     m_RefCount: 4
     m_Data: {fileID: 11400000, guid: f8ab76d54554fa248962dccf40f00804, type: 2}
   - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 6787be736ff0fd847bf59556922d36c2, type: 2}
+    m_RefCount: 5
+    m_Data: {fileID: 11400000, guid: f794cb1bd20a7f64694ff82184f607ae, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 2305e87667a4ad84d90eac304dccd328, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 156
@@ -49028,9 +49102,15 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 4
     m_Data: {fileID: 2376107565742220442, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 5
+    m_Data: {fileID: -8592424096107761443, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: -8420670720628680731, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 899
+    m_RefCount: 905
     m_Data:
       e00: 1
       e01: 0
@@ -49050,7 +49130,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 899
+    m_RefCount: 905
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -49581,9 +49661,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puerta
   siguienteEscena: EscenaFinal
-  requiereLlave: 0
   spriteAbierta: {fileID: 7620405453212275206, guid: e7c76354644b3fd410b8ff9555e7c391, type: 3}
   sonidoAbrir: {fileID: 0}
+  requiereLlave: 0
 --- !u!61 &1869401286
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49923,6 +50003,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 88.5
@@ -49966,10 +50050,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50422,6 +50502,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 69.5
@@ -50465,10 +50549,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50601,6 +50681,10 @@ PrefabInstance:
       propertyPath: cuentaParaGanar
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
+      propertyPath: vidasRecuperadas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7266457462669113549, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 117.5
@@ -50644,10 +50728,6 @@ PrefabInstance:
     - target: {fileID: 8011167787360872717, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
       propertyPath: m_Name
       value: Gema 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6974988968808216318, guid: 8a651d69e0a1e1d46a120f020e2f63ba, type: 3}
-      propertyPath: vidasRecuperadas
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
