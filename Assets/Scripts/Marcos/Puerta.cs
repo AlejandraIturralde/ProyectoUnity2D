@@ -1,13 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Puerta de salida de la Escena 2: si ya esta abierta, guarda el avance y carga la siguiente escena. Autor: Marcos López
+// Salida configurable: permite terminar al llegar o exigir primero una llave. Autor: Marcos López
 public class Puerta : MonoBehaviour
 {
     [SerializeField] private string siguienteEscena = "EscenaFinal";
     [SerializeField] private Sprite spriteAbierta;
     [SerializeField] private AudioClip sonidoAbrir;
 
+    [SerializeField] private bool requiereLlave = true;
     private bool abierta = false;
 
     // Se puede leer desde afuera, pero solo se abre con el metodo Abrir()
@@ -42,10 +42,9 @@ public class Puerta : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D otro)
     {
-        if (!abierta || !otro.CompareTag("Player")) return;
+        if ((requiereLlave && !abierta) || !otro.CompareTag("Player")) return;
 
         // Guarda con el gestor comun (puntaje, vidas, tiempo e inventario) y pasa a la siguiente escena
-        GameManager.Instance.GuardarPartida(siguienteEscena);
-        SceneManager.LoadScene(siguienteEscena);
+        GameManager.Instance.CargarEscena(siguienteEscena);
     }
 }

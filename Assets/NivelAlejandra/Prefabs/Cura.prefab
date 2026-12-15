@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6502608422120991580}
   - component: {fileID: 116107981433535388}
   m_Layer: 0
-  m_Name: Cura
+  m_Name: Gema
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: cc0c1a7e58b95308a1ec0c1063840d2d, type: 3}
+  m_Sprite: {fileID: 8876887957534861168, guid: f5e139d9449a7bc4da40ce0de3920a3d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -149,9 +149,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5771605860753085339}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebddb6e6bbcba7f2763ad4cc296827b9, type: 3}
+  m_Script: {fileID: 11500000, guid: 861e2e3a100a3bc49a7fd23e46f5dc92, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlejandraNivel1.ObjetoVida
-  cambioVida: 1
-  sonidoVida: {fileID: 8300000, guid: 21be5ed0d02ed06ae8f732c00a454cef, type: 3}
-  desaparecerAlUsar: 1
+  m_EditorClassIdentifier: Assembly-CSharp::Collectible
+  points: 0
+  vidasRecuperadas: 1
+  collectSound: {fileID: 8300000, guid: 98ba5a89676c1fc43aa7375011b3ceba, type: 3}
+  cuentaParaGanar: 0
+  nombreObjeto: Gema
+  objetivoEscena1: 0

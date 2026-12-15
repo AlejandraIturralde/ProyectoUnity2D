@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Menu principal: Jugar, Continuar (carga la partida guardada), Creditos y Salir. Autor: Marcos Lopez
@@ -21,8 +20,9 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
+        if (GameManager.Instance.EnTransicion) return;
         GameManager.Instance.NuevaPartida();
-        SceneManager.LoadScene(primeraEscena);
+        GameManager.Instance.CargarEscena(primeraEscena);
     }
 
     public void Continuar()

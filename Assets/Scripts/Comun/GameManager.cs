@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +15,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int maxVidas = 3;
     [SerializeField] private string escenaMenu = "MenuPrincipal";
     [SerializeField] private string escenaFinal = "EscenaFinal";
+
+    [Header("Transicion entre escenas")]
+    [SerializeField, Range(0.1f, 1f)] private float duracionFundido = 0.4f;
+    private CanvasGroup pantallaFundido;
+    private bool enTransicion;
+    public bool EnTransicion => enTransicion;
 
     // ---------- EVENTOS ----------
     public event Action<int> OnPuntajeCambiado;
@@ -78,7 +86,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (contandoTiempo && !juegoTerminado)
+        if (contandoTiempo && !juegoTerminado && !enTransicion)
             datos.TiempoJugado += Time.deltaTime;
 
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -88,7 +96,7 @@ public class GameManager : MonoBehaviour
     // Se llama cada vez que entra una escena nueva
     void AlCargarEscena(Scene escena, LoadSceneMode modo)
     {
-        Time.timeScale = 1f;
+        Time.timeScale = enTransicion ? 0f : 1f;
         juegoTerminado = false;
         monedasTotales = 0;
         monedasRecogidas = 0;
@@ -100,7 +108,7 @@ public class GameManager : MonoBehaviour
 
     public void AddScore(int cantidad)
     {
-        if (juegoTerminado) return;
+        if (juegoTerminado || enTransicion) return;
         datos.Puntaje += cantidad;
         OnPuntajeCambiado?.Invoke(datos.Puntaje);
     }
@@ -110,7 +118,7 @@ public class GameManager : MonoBehaviour
     // Quita una vida. Devuelve true si todavia le quedan vidas.
     public bool LoseLife()
     {
-        if (juegoTerminado) return false;
+        if (juegoTerminado || enTransicion) return false;
 
         datos.Vidas--;
         OnVidasCambiadas?.Invoke(datos.Vidas);
@@ -126,7 +134,7 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        if (juegoTerminado) return;
+        if (juegoTerminado || enTransicion) return;
         juegoTerminado = true;
         Time.timeScale = 0f;
         OnGameOver?.Invoke();
@@ -135,9 +143,10 @@ public class GameManager : MonoBehaviour
     // Reintenta el nivel como estaba al empezarlo, con todas las vidas
     public void RestartGame()
     {
+        if (enTransicion) return;
         datos = JsonUtility.FromJson<DatosPartida>(respaldoInicioNivel);
         datos.Vidas = maxVidas;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        CargarEscena(SceneManager.GetActiveScene().name, false);
     }
 
     // ---------- INVENTARIO Y MONEDAS ----------
@@ -153,14 +162,12 @@ public class GameManager : MonoBehaviour
         monedasTotales++;
     }
 
-    // Cada moneda avisa cuando la recogen; con la ultima se pasa al siguiente nivel
+    // Cuenta las monedas del nivel; la partida termina al llegar a la salida con la llave.
     public void CoinCollected()
     {
         string escenaMonedas = SceneManager.GetActiveScene().name;
         if (escenaMonedas != "Escena2" && escenaMonedas != "Nivel 2") return;
         monedasRecogidas++;
-        if (monedasRecogidas >= monedasTotales)
-            CargarSiguienteEscena();
     }
 
     // ---------- ESCENAS Y GUARDADO ----------
@@ -173,16 +180,17 @@ public class GameManager : MonoBehaviour
         else Debug.LogError("No hay una salida configurada para la escena: " + actual);
     }
 
-    public bool CargarEscena(string destino)
+    public bool CargarEscena(string destino, bool guardar = true)
     {
+        if (enTransicion) return false;
         if (string.IsNullOrWhiteSpace(destino) || !Application.CanStreamedLevelBeLoaded(destino))
         {
             Debug.LogError("Falta incluir la escena '" + destino + "' en la lista de escenas del perfil de compilacion.");
             return false;
         }
-        GuardarPartida(destino);
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(destino, LoadSceneMode.Single);
+        if (guardar) GuardarPartida(destino);
+        enTransicion = true;
+        StartCoroutine(CambiarConFundido(destino));
         return true;
     }
     // Guarda la partida para que "Continuar" empiece en la escena indicada
@@ -202,32 +210,85 @@ public class GameManager : MonoBehaviour
     // Devuelve false si no hay una partida guardada que se pueda usar
     public bool ContinuarPartida()
     {
+        if (enTransicion) return false;
         DatosPartida cargados = SistemaGuardado.Cargar();
         if (cargados == null || string.IsNullOrEmpty(cargados.EscenaActual))
             return false;
 
+        if (!Application.CanStreamedLevelBeLoaded(cargados.EscenaActual)) return false;
         datos = cargados;
-        SceneManager.LoadScene(datos.EscenaActual);
-        return true;
+        return CargarEscena(datos.EscenaActual, false);
     }
 
     public void IrAlMenu()
     {
+        CargarEscena(escenaMenu, false);
+    }
+
+
+    // La cortina persiste con el gestor y usa tiempo real aunque el juego este pausado.
+    private void PrepararFundido()
+    {
+        if (pantallaFundido != null) return;
+        var cortina = new GameObject("Fundido entre escenas", typeof(RectTransform),
+            typeof(Canvas), typeof(CanvasGroup), typeof(GraphicRaycaster));
+        cortina.transform.SetParent(transform, false);
+        var canvas = cortina.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 32767;
+        pantallaFundido = cortina.GetComponent<CanvasGroup>();
+        pantallaFundido.alpha = 0f;
+        pantallaFundido.blocksRaycasts = false;
+        var fondo = new GameObject("Fondo negro", typeof(RectTransform), typeof(Image));
+        fondo.transform.SetParent(cortina.transform, false);
+        var rect = fondo.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        fondo.GetComponent<Image>().color = Color.black;
+    }
+
+    private IEnumerator Fundir(float desde, float hasta)
+    {
+        float tiempo = 0f;
+        while (tiempo < duracionFundido)
+        {
+            tiempo += Time.unscaledDeltaTime;
+            float avance = Mathf.SmoothStep(0f, 1f, tiempo / duracionFundido);
+            pantallaFundido.alpha = Mathf.Lerp(desde, hasta, avance);
+            yield return null;
+        }
+        pantallaFundido.alpha = hasta;
+    }
+
+    private IEnumerator CambiarConFundido(string destino)
+    {
+        PrepararFundido();
+        pantallaFundido.blocksRaycasts = true;
+        Time.timeScale = 0f;
+        yield return Fundir(0f, 1f);
+        var carga = SceneManager.LoadSceneAsync(destino, LoadSceneMode.Single);
+        while (!carga.isDone) yield return null;
+        // Deja que Start prepare el HUD y la camara antes de descubrir la escena.
+        yield return null;
+        yield return Fundir(1f, 0f);
+        pantallaFundido.blocksRaycasts = false;
+        enTransicion = false;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(escenaMenu);
     }
 
     // Adaptacion de la escena de Alejandra al mismo estado, inventario y eventos del grupo.
     public void RegistrarRecoleccion(int puntos)
     {
-        if (juegoTerminado) return;
+        if (juegoTerminado || enTransicion) return;
         AddScore(puntos);
         AgregarObjeto("ObjetoNivel1");
         OnObjetosCambiados?.Invoke(ObjetosRecolectados);
     }
     public bool CambiarVida(int cantidad, float intervaloDano = 0.8f)
     {
-        if (juegoTerminado || (cantidad < 0 && Time.unscaledTime < siguienteDanoNivel1)) return false;
+        if (juegoTerminado || enTransicion || (cantidad < 0 && Time.unscaledTime < siguienteDanoNivel1)) return false;
         int nueva = Mathf.Clamp(datos.Vidas + cantidad, 0, maxVidas);
         if (nueva == datos.Vidas) return false;
         datos.Vidas = nueva;

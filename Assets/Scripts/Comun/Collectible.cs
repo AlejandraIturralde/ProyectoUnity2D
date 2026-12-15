@@ -1,9 +1,10 @@
 using UnityEngine;
 
-// Moneda: suma puntos, se guarda en el inventario y (si cuenta para ganar) avisa al GameManager. Autor: Alejandra Iturralde
+// Recolectable comun: entrega puntos o recupera vidas y registra el objeto en el inventario. Autor: Alejandra Iturralde
 public class Collectible : MonoBehaviour, IRecolectable
 {
     public int points = 10;
+    [SerializeField, Min(0)] private int vidasRecuperadas = 0;
     public AudioClip collectSound;
     public bool cuentaParaGanar = true;   // false = solo da puntos, no hace falta recogerla para pasar de nivel
     public string nombreObjeto = "Moneda"; // nombre con el que se guarda en el inventario (Moneda, Gema...)
@@ -14,7 +15,7 @@ public class Collectible : MonoBehaviour, IRecolectable
     void Start()
     {
         // Le avisa al GameManager que existe una moneda mas
-        if (cuentaParaGanar && !objetivoEscena1)
+        if (cuentaParaGanar && !objetivoEscena1 && vidasRecuperadas == 0)
             GameManager.Instance.RegisterCoin();
     }
 
@@ -27,9 +28,15 @@ public class Collectible : MonoBehaviour, IRecolectable
     public void Recolectar()
     {
         if (collected || GameManager.Instance == null || GameManager.Instance.JuegoTerminado) return;
+        var gestor = GameManager.Instance;
+        if (gestor.EnTransicion) return;
+        // Con las vidas completas se conserva la gema para poder usarla despues.
+        if (vidasRecuperadas > 0 && !gestor.CambiarVida(vidasRecuperadas)) return;
         collected = true;
 
-        if (objetivoEscena1)
+        if (vidasRecuperadas > 0)
+            gestor.AgregarObjeto(nombreObjeto);
+        else if (objetivoEscena1)
             GameManager.Instance.RegistrarRecoleccion(points);
         else
         {
