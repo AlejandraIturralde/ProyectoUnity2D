@@ -107,7 +107,7 @@ Proyecto en equipo de **Lenguajes de Programación (2026)**. El juego conecta do
 | Integrante | Aporte |
 |---|---|
 | [Alejandra Iturralde](https://github.com/AlejandraIturralde) | Primer nivel, gestor de partida con eventos, interfaz común de recolección y HUD. |
-| Marcos López | Segundo nivel, inventario con colecciones y LINQ, y guardado JSON con manejo de excepciones. |
+| [Marcos López](https://github.com/Marcuscode-pro) | Segundo nivel, inventario con colecciones y LINQ, y guardado JSON con manejo de excepciones. |
 | **Trabajo conjunto** | Menú principal, escena final, integración y pruebas. |
 
 ## Aprendizajes
