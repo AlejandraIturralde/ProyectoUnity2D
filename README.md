@@ -126,10 +126,16 @@ Proyecto en equipo de **Lenguajes de Programación (2026)**. El juego conecta do
 | Fecha | Cambio |
 |---|---|
 | 2026-12-11 | Creación del repositorio y carga de la base del proyecto. |
-| 2026-12-12 | Incorporación del segundo nivel, el menú, la escena final, el HUD y el guardado. |
-| 2026-12-13 | Integración del primer nivel y unificación de los componentes comunes. |
+| 2026-12-12 | Incorporación del segundo nivel, el menú principal, la escena final, el gestor de partida, el HUD y el guardado JSON. |
+| 2026-12-13 | Integración del primer nivel y conexión del recorrido desde el menú hasta la pantalla de resultados. |
 
----
+### Componentes compartidos entre los niveles
+
+- **Estado de la partida.** Los dos niveles usan el mismo `GameManager` para administrar las vidas, el puntaje, el tiempo y el inventario.
+- **Movimiento y cámara.** Ambos niveles usan `PlayerMovement` y `CamaraSeguimiento`, con ajustes de movimiento y seguimiento propios de cada escena.
+- **Daño y caídas.** Los dos niveles usan `PlayerCollision` para gestionar el daño, el parpadeo y las caídas. La segunda escena conserva sus banderas de control y la reaparición.
+- **Recolección.** Los objetos de ambos niveles utilizan la interfaz `IRecolectable`.
+- **Transición entre niveles.** Al llegar a la bandera de la primera escena, `CambioEscena` guarda el progreso y carga `Escena2`.
 
 <div align="center">
 
