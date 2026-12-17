@@ -1,86 +1,140 @@
-# La Aventura del Zombi
+<div align="center">
 
-Videojuego 2D de plataformas hecho en Unity 6 con C# para **Lenguajes de Programación (2026)**.
+# 🧟 La Aventura del Zombi
 
-**Hilo conductor:** un zombi quiere volver a casa. En la Escena 1 recoge todas las monedas para abrir el camino. En la Escena 2 consigue la llave que abre la puerta de salida, esquivando enemigos que patrullan y que disparan.
+### Videojuego de plataformas en Unity 6
 
-## Flujo del juego
+Ayuda a un zombi a volver a casa. Salta entre plataformas, recoge monedas y gemas y encuentra la llave que abre la puerta de salida.
 
-`MenuPrincipal` → `Escena1` (Alejandra) → `Escena2` (Marcos: campo + nieve) → `EscenaFinal` → `MenuPrincipal`
+**`Unity 6` · `C#` · `Plataformas 2D` · `Guardado JSON`**
 
-| Escena | Contenido |
+[Presentación](#presentación) · [Galería](#galería) · [Ejecución](#ejecución) · [Conceptos aplicados](#conceptos-aplicados) · [Equipo](#equipo-de-trabajo)
+
+</div>
+
+---
+
+## Presentación
+
+Proyecto en equipo de **Lenguajes de Programación (2026)**. El juego conecta dos niveles mediante un gestor común que conserva las vidas, el puntaje, el tiempo y los objetos recogidos.
+
+| Escena | Qué sucede |
 |---|---|
-| MenuPrincipal | Jugar, Continuar (carga la partida guardada), Créditos y Salir |
-| Escena1 | Nivel de Alejandra: recoger 10 objetos y llegar a la bandera, con robots resistentes y dos plataformas de nubes moviles. Archivo: `Assets/NivelAlejandra/Scenes/Escena1.unity` |
-| Escena2, parte campo | 3 pantallas con cámara que sigue al jugador (los tubos solo en la primera): monedas que dan puntos, espinas y bandera de control |
-| Escena2, parte nieve | Sigue sin cortes después del campo, decorada al estilo del campo (montículos, plataformas con tallo, islas de nieve flotantes, nubes, cajas con bloque "!", muchas monedas en el aire, pinos, muñecos de nieve, rocas y pájaros): enemigos que patrullan y disparan (se pueden pisar), bandera de control, llave y puerta que lleva a la EscenaFinal |
-| EscenaFinal | Resumen: puntaje, tiempo, vidas y objetos recogidos; volver al menú |
+| `MenuPrincipal` | Iniciar, continuar una partida guardada, consultar los créditos o salir. |
+| `Escena1` | Recorrer las plataformas del bosque, esquivar robots y llegar a la bandera para continuar. |
+| `Escena2` | Atravesar el campo y la nieve, sortear enemigos y recoger la llave que abre la puerta de salida. |
+| `EscenaFinal` | Consultar el puntaje, el tiempo, las vidas restantes y los objetos recogidos. |
 
-**Controles:** flechas o A/D para moverse, Espacio para saltar y Esc para salir.
+## Galería
 
-## Distribución del trabajo (grupo de 2)
+<div align="center">
 
-| Rol | Integrante | Responsabilidades |
-|---|---|---|
-| Estudiante A | Alejandra Iturralde | Escena 1 + GameManager con eventos (5) + interfaz común (3) + HUD |
-| Estudiante B | Marcos López | Escena 2 + colecciones y LINQ (7) + guardado JSON con excepciones (8) |
-| Todos | Ambos | Menú principal, escena final, integración y pruebas |
+### Menú principal
 
-## Dónde está cada concepto
+<a href="screenshots/menu-principal.png">
+  <img src="screenshots/menu-principal.png" alt="Menú de La Aventura del Zombi con las opciones Jugar, Continuar, Créditos y Salir" width="850">
+</a>
 
-| # | Concepto | Archivos |
-|---|---|---|
-| 1 | Encapsulamiento y propiedades | `Scripts/Marcos/*` (campos `[SerializeField] private` y propiedades validadas) |
-| 2 | Herencia y polimorfismo | `Enemigo` (abstracta) → `EnemigoPatrulla`, `EnemigoTirador` |
-| 3 | Interfaces | `IRecolectable`, implementada por `Collectible` (Escena 1) y `Llave` (Escena 2) |
-| 4 | Enum y máquina de estados | `EstadoEnemigo` y el `switch` de `Enemigo.Update()` |
-| 5 | Eventos y delegados | `GameManager` (`OnPuntajeCambiado`, `OnVidasCambiadas`, `OnGameOver`) y `HUD` (se suscribe en `OnEnable` y se desuscribe en `OnDisable`) |
-| 6 | Corrutinas | `EnemigoTirador.RafagaDeDisparos()`, `EnemigoPatrulla.Aplastarse()` y `PlayerCollision.Parpadear()` |
-| 7 | Colecciones y LINQ | `DatosPartida` (`List<ObjetoInventario>` con `FirstOrDefault`, `Any`, `Where`, `Sum` y `OrderByDescending`) |
-| 8 | Persistencia y excepciones | `SistemaGuardado` (JSON con `JsonUtility` y `File`, y `try/catch` para archivo inexistente o dañado) |
+*Pulsa cualquier captura para verla en tamaño completo.*
 
-## Estructura de scripts
+</div>
 
-```
-Assets/Scripts/Comun/    GameManager, HUD, IRecolectable, MenuPrincipal, ResumenFinal, CamaraSeguimiento, BanderaControl,
-                         DatosPartida, ObjetoInventario, SistemaGuardado, PlayerMovement, PlayerCollision
-Assets/Scripts/Marcos/   Enemigo, EnemigoPatrulla, EnemigoTirador, EstadoEnemigo, Proyectil, Llave, Puerta
-Assets/Scripts/          Collectible, Moneda, Trampa (Escena 1)
-```
+### Del bosque al campo
+
+| Primer nivel | Tramo de campo |
+|:---:|:---:|
+| [<img src="screenshots/nivel-bosque.png" alt="Zombi saltando junto a una gema en el nivel del bosque" width="420">](screenshots/nivel-bosque.png) | [<img src="screenshots/nivel-campo.png" alt="Tramo con plataformas, monedas y obstáculos sobre el agua" width="420">](screenshots/nivel-campo.png) |
+| Plataformas, robots y objetos recolectables de camino a la bandera. | Monedas, espinas y plataformas en la segunda escena. |
+
+### Nieve y pausa
+
+| Tramo nevado | Menú de pausa |
+|:---:|:---:|
+| [<img src="screenshots/nivel-nieve.png" alt="Escenario nevado con monedas, plataformas y bandera de control" width="420">](screenshots/nivel-nieve.png) | [<img src="screenshots/menu-pausa.png" alt="Menú con opciones para continuar, reiniciar o volver al inicio" width="420">](screenshots/menu-pausa.png) |
+| El recorrido continúa por la nieve hasta la llave y la puerta de salida. | Permite continuar, reiniciar o volver al menú. |
+
+### Resultados de la partida
+
+| Llegada a casa | Game Over |
+|:---:|:---:|
+| [<img src="screenshots/resumen-final.png" alt="Resumen final con puntaje, tiempo, vidas y objetos recogidos" width="420">](screenshots/resumen-final.png) | [<img src="screenshots/game-over.png" alt="Pantalla Game Over con puntaje final y opciones para reintentar o volver al menú" width="420">](screenshots/game-over.png) |
+| El resumen desglosa el progreso de la partida. | Al perder, puedes reintentar o regresar al menú principal. |
+
+## Ejecución
+
+1. Clona el repositorio.
+
+   ```bash
+   git clone https://github.com/AlejandraIturralde/ProyectoUnity2D.git
+   cd ProyectoUnity2D
+   ```
+
+2. En Unity Hub, agrega la carpeta que contiene `Assets/`, `Packages/` y `ProjectSettings/`.
+3. Usa la versión del editor indicada en `ProjectSettings/ProjectVersion.txt` y espera a que Unity importe los recursos.
+4. Abre la escena `MenuPrincipal`, pulsa **Play** y selecciona **Jugar**.
+
+| Control | Acción |
+|---|---|
+| **← / →** o **A / D** | Moverse. |
+| **Espacio** | Saltar. |
+| **Esc** | Abrir o cerrar el menú de pausa durante la partida. |
+
+## Conceptos aplicados
+
+| Concepto | Aplicación en el juego |
+|---|---|
+| **Encapsulamiento** | Campos privados serializados y propiedades para controlar el acceso a los datos. |
+| **Herencia y polimorfismo** | Clases base de enemigos con comportamientos de patrulla y disparo. |
+| **Interfaces** | `IRecolectable` define un contrato común para los objetos que recoge el jugador. |
+| **Enumeraciones y estados** | `EstadoEnemigo` representa los estados que gobiernan el comportamiento de los enemigos. |
+| **Eventos y delegados** | `GameManager` notifica cambios de la partida al HUD. |
+| **Corrutinas** | Controlan secuencias como las ráfagas de disparos y el parpadeo tras recibir daño. |
+| **Colecciones y LINQ** | `DatosPartida` almacena el inventario en una lista y permite consultar sus elementos. |
+| **Persistencia y excepciones** | `SistemaGuardado` conserva el progreso en JSON y maneja fallos de lectura. |
+
+## Organización del proyecto
+
+| Ruta | Contenido |
+|---|---|
+| `Assets/NivelAlejandra/Scenes/Escena1.unity` | Primer nivel. |
+| `Assets/Scripts/Escena 1/` | Robots, plataformas móviles, objetos de vida y cambio de escena. |
+| `Assets/Scripts/Marcos/` | Enemigos, proyectiles, llave y puerta del segundo nivel. |
+| `Assets/Scripts/Comun/` | Gestor de partida, HUD, movimiento, cámara, colisiones, inventario y guardado. |
+| `screenshots/` | Capturas de la galería. |
+
+## Equipo de trabajo
+
+| Integrante | Aporte |
+|---|---|
+| [Alejandra Iturralde](https://github.com/AlejandraIturralde) | Primer nivel, gestor de partida con eventos, interfaz común de recolección y HUD. |
+| Marcos López | Segundo nivel, inventario con colecciones y LINQ, y guardado JSON con manejo de excepciones. |
+| **Trabajo conjunto** | Menú principal, escena final, integración y pruebas. |
+
+## Aprendizajes
+
+- **Integración de niveles.** Compartir el gestor de partida permitió conservar los datos del jugador al cambiar de escena.
+- **Interfaz y lógica.** Los eventos permiten actualizar el HUD cuando cambian el puntaje o las vidas.
+- **Validación pendiente.** Comprobar el recorrido completo desde el menú hasta la llegada a casa y verificar que el puntaje y las vidas se conservan entre niveles.
 
 ## Créditos de recursos
 
-- Gráficos: Kenney, Pixel Platformer y Platformer Characters (kenney.nl).
-- Sonidos: Pixabay (edr, freesound_community), QuickSounds.com y efectos de Super Mario (Nintendo), con uso educativo.
+- **Gráficos.** Kenney, *Pixel Platformer* y *Platformer Characters*.
+- **Sonidos.** Pixabay (edr y freesound_community), QuickSounds.com y efectos de *Super Mario* (Nintendo), utilizados en el proyecto académico.
 
 ## Registro de cambios
 
-- 2026-12-11: se crea el repositorio y se sube la base del proyecto.
-- 2026-12-12: se agregan la Escena 2, el menú, la escena final, el GameManager persistente, el HUD y el guardado.
+| Fecha | Cambio |
+|---|---|
+| 2026-12-11 | Creación del repositorio y carga de la base del proyecto. |
+| 2026-12-12 | Incorporación del segundo nivel, el menú, la escena final, el HUD y el guardado. |
+| 2026-12-13 | Integración del primer nivel y unificación de los componentes comunes. |
 
-## Integracion de niveles (2026-12-13)
+---
 
-- La escena y los recursos de Alejandra estan en `Assets/NivelAlejandra/`. Sus scripts estan en `Assets/Scripts/Escena 1/`, conservando el espacio de nombres `AlejandraNivel1` para evitar conflictos. Los componentes generales y las interfaces estan en `Assets/Scripts/Comun/`.
-- Ambos niveles usan el unico `Scripts/Comun/GameManager.cs` para vidas, puntaje, tiempo, inventario y guardado.
-- Los objetos de Alejandra implementan la interfaz comun `IRecolectable`, tambien utilizada por las monedas y la llave del nivel de Marcos.
-- La salida de Escena1 guarda la partida con destino Escena2. El menu ahora comienza en Escena1.
-- Se conserva la escena Escena2 original. El proyecto de origen Lenguajes se conserva por separado.
-- Prueba completa pendiente en Unity: MenuPrincipal > Jugar > Escena1 > recoger 10 objetos > bandera > Escena2 > llave y puerta > EscenaFinal; comprobar que se mantienen puntaje y vidas.
+<div align="center">
 
+**La Aventura del Zombi · Portafolio académico**
 
-## Limpieza de scripts
+[Ver portafolio](https://alejandraiturralde.github.io/)
 
-- Escena 1 usa nueve scripts propios en `Assets/Scripts/Escena 1/`.
-- El HUD y la recoleccion usan `HUD.cs` y `Collectible.cs` de `Assets/Scripts/Comun/`.
-- `VidaJuego` concentra el dano, las colisiones peligrosas y las caidas; las vidas se guardan en el GameManager comun.
-- La bandera usa `CambioEscena.cs` para guardar y cargar `Escena2` por nombre. En esta version sencilla no exige diez monedas.
-- Se retiraron HUDJuego y Collectible antiguos de Escena 1, los componentes separados LimiteCaida y PlayerCollision de ese jugador y los scripts generales Moneda y Trampa que no tenian referencias.
-- Se conserva la clase base EnemigoAventura y sus dos subclases para herencia y polimorfismo.
-
-## Componentes comunes unificados
-
-- Ambos jugadores usan `Scripts/Comun/PlayerMovement.cs`; cada escena conserva sus valores de velocidad y salto y su parametro de animacion.
-- Ambas camaras usan `Scripts/Comun/CamaraSeguimiento.cs`; los limites y la anticipacion se configuran por escena.
-- Ambos jugadores usan `Scripts/Comun/PlayerCollision.cs` para dano, parpadeo y caidas. En Escena1 los robots siguen siendo resistentes y no hay reaparicion automatica tras un golpe; Escena2 conserva sus banderas de control y reaparicion.
-- Las versiones anteriores PlayerController, SeguimientoCamara y VidaJuego de Escena1 se retiraron despues de migrar las referencias.
-- La carpeta Escena 1 contiene ahora CambioEscena, EnemigoAventura, ObjetoVida, PlataformaMovil, RobotPatrulla y RobotVolador.
+</div>
